@@ -14,6 +14,9 @@ SLEEVE_SIZES = {
     "RWP": 160,
 }
 
+# Levels with these words in the name have no slab of their own.
+LEVELS_WITHOUT_SLAB = ("SITE",)
+
 LAVATORY_PIPE_SPACING = 150
 
 
@@ -26,11 +29,26 @@ def sleeve_size(abbreviation):
     return SLEEVE_SIZES.get((abbreviation or "").strip().upper())
 
 
+def has_slab(level_name):
+    return not any(word in level_name.upper() for word in LEVELS_WITHOUT_SLAB)
+
+
 def levels_crossed(z_start, z_end, levels):
     """Names of the levels strictly between two heights. levels is a list of (name, elevation)."""
     low, high = min(z_start, z_end), max(z_start, z_end)
     ordered = sorted(levels, key=lambda level: level[1])
     return [name for name, elevation in ordered if low < elevation < high]
+
+
+def nearest(point_distances, limit):
+    """Item with the smallest distance, or None when all are beyond the limit.
+
+    point_distances is a list of (distance, item).
+    """
+    close = [pair for pair in point_distances if pair[0] <= limit]
+    if not close:
+        return None
+    return min(close, key=lambda pair: pair[0])[1]
 
 
 def lavatory_problems(hot, cold, spacing=LAVATORY_PIPE_SPACING, tolerance=2):

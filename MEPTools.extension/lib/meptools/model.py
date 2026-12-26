@@ -31,6 +31,16 @@ def level_heights(doc):
     return [(level.Name, level.ProjectElevation) for level in levels]
 
 
+def models_with_links(doc):
+    """(document, transform to this model) for the open model and each loaded link."""
+    models = [(doc, DB.Transform.Identity)]
+    for instance in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+        linked = instance.GetLinkDocument()
+        if linked is not None:
+            models.append((linked, instance.GetTotalTransform()))
+    return models
+
+
 def print_report(title, columns, rows):
     output = script.get_output()
     output.print_md("## {} ({})".format(title, len(rows)))

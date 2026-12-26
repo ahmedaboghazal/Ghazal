@@ -5,7 +5,7 @@ Revit MEP shop drawing tools, as a pyRevit extension. Every button only reads th
 | Panel | Button | What it lists |
 |---|---|---|
 | Builders Works | Slab Crossings | Pipes that pass a floor level, with the sleeve size |
-| Plumbing | Lavatory Check | Hot and cold connectors not 150 mm apart or not centred |
+| Plumbing | Lavatory Check | Hot and cold pipes not 150 mm apart or not centred, for lavatories in the model and its links |
 | Electrical | Device Heights | Device heights above their level |
 | Precast | Section Status | Sections with their template, dimensions and wall tags |
 | QA | Untagged MEP | Ducts, pipes, trays and conduits with no tag in the open view |

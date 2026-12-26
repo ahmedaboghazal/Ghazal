@@ -5,13 +5,13 @@ Uses level heights, not the slabs themselves, so it does not check slab openings
 from pyrevit import DB, revit
 
 from meptools.model import elements, level_heights, link, parameter_text, print_report
-from meptools.rules import levels_crossed, sleeve_size
+from meptools.rules import has_slab, levels_crossed, sleeve_size
 
 doc = revit.doc
 
 
 def slab_crossings(document):
-    levels = level_heights(document)
+    levels = [level for level in level_heights(document) if has_slab(level[0])]
     rows = []
     for pipe in elements(document, DB.BuiltInCategory.OST_PipeCurves):
         curve = getattr(pipe.Location, "Curve", None)
