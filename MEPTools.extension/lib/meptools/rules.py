@@ -38,7 +38,7 @@ def lavatory_problems(hot, cold, spacing=LAVATORY_PIPE_SPACING, tolerance=2):
     problems = []
     actual = abs(hot - cold)
     if abs(actual - spacing) > tolerance:
-        problems.append("spacing {:.0f}, expected {:.0f}".format(actual, spacing))
+        problems.append("spacing {:.0f}, expected {}".format(actual, spacing))
     off_centre = abs(hot + cold) / 2.0
     if off_centre > tolerance:
         problems.append("off centre by {:.0f}".format(off_centre))
